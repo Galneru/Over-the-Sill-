@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:49:18.408Z",
+  "updatedAt": "2026-12-02T11:49:20.494Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -46,24 +46,6 @@
       "goodsTheater": "",
       "goodsStatus": "",
       "tmdbId": 915935
-    },
-    {
-      "id": "r8",
-      "title": "에브리씽 에브리웨어 올 앳 원스",
-      "category": "recent",
-      "year": "2022",
-      "director": "다니엘 콴, 다니엘 샤이너트",
-      "runtime": "139분",
-      "poster": "",
-      "quote": "다중우주 속에서 다정한 사랑을 포옹하는 상상력의 절정.",
-      "hashtags": [
-        "담백한위로",
-        "깊은울림"
-      ],
-      "synopsis": "미국에 이민 와 세탁소를 운영하던 에블린이 어느 날 다중우주를 넘나들며 세상을 구하고 딸과의 관계를 돌아보게 된다.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": ""
     },
     {
       "id": "p1",
