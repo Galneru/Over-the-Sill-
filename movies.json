@@ -1,6 +1,31 @@
 {
-  "updatedAt": "2026-12-02T11:49:20.494Z",
+  "updatedAt": "2026-12-02T11:49:47.367Z",
   "movies": [
+    {
+      "id": "m-mx62cxyc",
+      "title": "더 랍스터",
+      "category": "recent",
+      "year": "2015",
+      "director": "요르고스 란티모스",
+      "runtime": "118분",
+      "poster": "https://image.tmdb.org/t/p/w500/xzcgaz0GScYIUMT8XaRInaSb60c.jpg",
+      "still": "https://image.tmdb.org/t/p/w780/s48CvFbWoWHhSPgz2wW9Rffw04q.jpg",
+      "rerelease": true,
+      "trailer": "https://www.youtube.com/watch?v=2FUNIzaWn5g",
+      "quote": "사랑에 관한 가장 기묘한 상상",
+      "hashtags": [
+        "검증된명작",
+        "깊은울림",
+        "섬세한시선"
+      ],
+      "synopsis": "짝을 찾으려는 사람들이 몰려드는 호텔, 하지만 45일 안에 제 짝을 찾지 못하면 동물로 변한다. 아내에게 버림받은 후 이곳에 온 데이비드는 만약 동물이 된다면 100년을 거뜬히 살며 귀족처럼 파란 피를 가졌고 평생 번식을 한다는 이유로 랍스터가 되기로 한다. 하지만 커플을 찾는 일은 쉽지 않고, 마감일에 쫓긴 데이비드는 비정한 여인과 위장 커플이 되지만 거짓된 관계는 파국으로 끝난다. 다음으로 그가 찾은 숲속은 호텔과 달리 철저한 솔로들의 공간. 연애가 죄악시되는 이곳에서 데이비드는 오히려 운명의 여인을 만나게 되는데...",
+      "goodsName": "",
+      "goodsTheater": "",
+      "goodsStatus": "",
+      "tmdbId": 254320,
+      "releaseDate": "2026-11-11",
+      "addedAt": "2026-12-02T11:49:47.365Z"
+    },
     {
       "id": "m-mx4xlei6",
       "title": "와일드 호스 나인",
