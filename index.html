@@ -508,7 +508,11 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.55}
     </div>
 
     <div id="paneManage" hidden>
-      <div class="mtop"><span>등록된 영화 <b id="mCount">0</b>편</span>
+      <div class="seg" style="margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr">
+        <button id="mSegRecent" class="on" type="button" onclick="setManageCat('recent')">최근</button>
+        <button id="mSegPast" type="button" onclick="setManageCat('past')">명작</button>
+      </div>
+      <div class="mtop"><span>이 분류의 영화 <b id="mCount">0</b>편</span>
         <div class="acts">
           <button class="mini" type="button" onclick="fillMissing()"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>포스터·감독 자동 채우기</button>
           <button id="resetBtn" class="mini plain" type="button" onclick="resetDefaults()"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span id="resetText">초기 데이터 복원</span></button>
@@ -1296,16 +1300,24 @@ async function testConn(){
     toast('연결됐습니다. 이제 영화를 저장할 수 있어요.');
   } catch(e) { toast(ghErr(e)); }
 }
+/* 영화 관리 탭: 최근 / 명작으로 나눠 보기 */
+let manageCat = 'recent';
+function setManageCat(c){ manageCat = c; renderManage(); }
 function renderManage(){
-  $('mCount').textContent = movies.length;
-  $('mList').innerHTML = movies.length ? movies.map(m =>
+  const shown = movies.filter(m => m.category === manageCat);
+  $('mCount').textContent = shown.length;
+  $('mSegRecent').className = manageCat === 'recent' ? 'on' : '';
+  $('mSegPast').className = manageCat === 'past' ? 'on' : '';
+  $('mSegRecent').textContent = '최근 ' + movies.filter(m => m.category === 'recent').length;
+  $('mSegPast').textContent = '명작 ' + movies.filter(m => m.category === 'past').length;
+  $('mList').innerHTML = shown.length ? shown.map(m =>
     '<div class="mrow"><div class="t"><b>' + esc(m.title) + '</b><small>' + (m.category === 'recent' ? '최근' : '명작') + ' · ' + esc(yearLabel(m) || '연도 미상') + (m.poster ? '' : ' · 포스터 없음') + (isExpired(m) ? ' · 최근 목록에서 내려감 (검색으로 노출)' : '') + '</small></div>' +
     '<button class="ib" type="button" data-act="edit" data-id="' + esc(m.id) + '" aria-label="수정">' + ic('pencil') + '</button>' +
     '<button class="ib" type="button" data-act="link" data-id="' + esc(m.id) + '" aria-label="영화 링크 복사">' + ic('copy') + '</button>' +
     (armedId === m.id
       ? '<button class="ib armed" type="button" data-act="del" data-id="' + esc(m.id) + '">삭제 확인</button>'
       : '<button class="ib del" type="button" data-act="del" data-id="' + esc(m.id) + '" aria-label="삭제">' + ic('trash') + '</button>') + '</div>'
-  ).join('') : '<p class="hint" style="text-align:center;padding:24px 0">등록된 영화가 없습니다. 영화 추가 탭에서 등록하세요.</p>';
+  ).join('') : '<p class="hint" style="text-align:center;padding:24px 0">' + (manageCat === 'recent' ? '최근' : '명작') + '에 등록된 영화가 없습니다. 영화 추가 탭에서 등록하세요.</p>';
   $('resetText').textContent = resetArmed ? '한 번 더 눌러 복원' : '초기 데이터 복원';
 }
 function arm(kind, id){
