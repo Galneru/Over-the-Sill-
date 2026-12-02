@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:49:01.098Z",
+  "updatedAt": "2026-12-02T11:49:11.984Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -46,24 +46,6 @@
       "goodsTheater": "",
       "goodsStatus": "",
       "tmdbId": 915935
-    },
-    {
-      "id": "r5",
-      "title": "추락의 해부",
-      "category": "recent",
-      "year": "2024",
-      "director": "쥐스틴 트리에",
-      "runtime": "151분",
-      "poster": "",
-      "quote": "관계의 진실을 집요하게 파헤치는 강렬한 시선.",
-      "hashtags": [
-        "섬세한시선",
-        "깊은울림"
-      ],
-      "synopsis": "외딴 샬레에서 남편이 추락사한다. 유일한 목격자는 시각장애를 가진 아들. 아내 산드라는 남편 살해 혐의로 법정에 서게 된다.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": ""
     },
     {
       "id": "r6",
