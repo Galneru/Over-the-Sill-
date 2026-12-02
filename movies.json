@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:49:11.984Z",
+  "updatedAt": "2026-12-02T11:49:15.184Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -46,24 +46,6 @@
       "goodsTheater": "",
       "goodsStatus": "",
       "tmdbId": 915935
-    },
-    {
-      "id": "r6",
-      "title": "괴물",
-      "category": "recent",
-      "year": "2023",
-      "director": "고레에다 히로카즈",
-      "runtime": "126분",
-      "poster": "",
-      "quote": "누가 괴물인가. 진실의 다면성을 감동적으로 조명한 거장의 신작.",
-      "hashtags": [
-        "깊은울림",
-        "담백한위로"
-      ],
-      "synopsis": "싱글맘 사오리는 아들 미나토의 행동 이상을 느끼고 학교로 찾아간다. 세 개의 시선으로 풀어내는 한 아이와 두 소년의 비밀.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": ""
     },
     {
       "id": "r7",
