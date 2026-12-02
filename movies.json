@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:48:46.719Z",
+  "updatedAt": "2026-12-02T11:49:01.098Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -46,24 +46,6 @@
       "goodsTheater": "",
       "goodsStatus": "",
       "tmdbId": 915935
-    },
-    {
-      "id": "r3",
-      "title": "악은 존재하지 않는다",
-      "category": "recent",
-      "year": "2024",
-      "director": "하마구치 류스케",
-      "runtime": "106분",
-      "poster": "",
-      "quote": "자연과 인간, 선과 악의 경계선에서 느껴지는 묵직한 서스펜스.",
-      "hashtags": [
-        "깊은울림",
-        "섬세한시선"
-      ],
-      "synopsis": "도쿄와 가까운 조용한 시골 마을. 개발업자들이 글램핑장을 짓기 위해 찾아오면서 평화롭던 자연과 주민들의 삶에 균열이 시작된다.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": ""
     },
     {
       "id": "r5",
