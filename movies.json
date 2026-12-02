@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:48:37.518Z",
+  "updatedAt": "2026-12-02T11:48:41.779Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -46,24 +46,6 @@
       "goodsTheater": "",
       "goodsStatus": "",
       "tmdbId": 915935
-    },
-    {
-      "id": "r2",
-      "title": "퍼펙트 데이즈",
-      "category": "recent",
-      "year": "2024",
-      "director": "빔 벤더스",
-      "runtime": "124분",
-      "poster": "",
-      "quote": "반복되는 일상 속에서 발견하는 빛나는 순간과 깊은 평온.",
-      "hashtags": [
-        "담백한위로",
-        "잔잔한여운"
-      ],
-      "synopsis": "도쿄 공공화장실 청소부 히라야마는 매일 아침 카세트테이프로 올드 팝을 듣고, 필름 카메라로 나무 사이로 스며드는 햇살을 찍으며 평범하지만 충만한 하루를 살아간다.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": ""
     },
     {
       "id": "r3",
