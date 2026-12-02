@@ -410,10 +410,10 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.55}
 <div id="pinModal" class="modal" hidden style="align-items:center;padding:16px">
   <div class="sheet pin" role="dialog" aria-modal="true" aria-label="개발자 인증" style="border-radius:16px">
     <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
-    <h3>개발자 인증</h3>
-    <p>PIN 번호를 입력하세요.</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" aria-label="PIN 번호">
-    <p id="pinErr" class="err" hidden>PIN이 올바르지 않습니다.</p>
+    <h3>편집 비밀번호</h3>
+    <p>비밀번호를 입력하면 영화를 추가·수정할 수 있어요.</p>
+    <input id="pinInput" type="password" maxlength="64" placeholder="비밀번호" autocomplete="current-password" aria-label="편집 비밀번호" style="letter-spacing:.08em;font-size:17px">
+    <p id="pinErr" class="err" hidden></p>
     <div class="row">
       <button class="btn" type="button" onclick="closeModal('pinModal')">취소</button>
       <button class="btn gold" type="button" onclick="verifyPin()">인증</button>
@@ -519,21 +519,28 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.55}
 
     <div id="paneLinks" class="pane-links" hidden>
       <div class="box">
-        <span class="lbl">저장 연결 (GitHub)</span>
-        <p class="hint">영화를 추가·수정하면 GitHub 저장소의 <code>movies.json</code> 파일이 바뀌고, 1~2분 뒤 모든 방문자 화면에 반영됩니다. 아래 연결이 있어야 저장할 수 있어요. 처음 한 번만 입력하면 됩니다.</p>
-        <div class="fld"><label for="cRepo">저장소</label><input id="cRepo" class="in" type="text" placeholder="Galneru/Over-the-Sill-" autocapitalize="off" autocorrect="off">
-          <p class="hint" style="margin-top:4px">사이트 파일이 들어 있는 곳입니다. github.com/ 뒤에 오는 “아이디/저장소이름”을 적습니다.</p></div>
-        <div class="fld"><label for="cBranch">브랜치</label><input id="cBranch" class="in" type="text" placeholder="main" autocapitalize="off">
-          <p class="hint" style="margin-top:4px">저장소 안의 작업 공간 이름입니다. 따로 만든 적이 없다면 <code>main</code> 그대로 두세요.</p></div>
-        <div class="fld"><label for="cToken">접근 토큰</label><input id="cToken" class="in" type="password" placeholder="github_pat_..." autocomplete="off">
-          <p class="hint" style="margin-top:4px">이 사이트가 저장소 파일을 고칠 수 있게 해 주는 비밀 열쇠입니다. GitHub의 Settings → Developer settings → Fine-grained tokens에서 이 저장소의 Contents 읽기·쓰기 권한으로 만듭니다. 기간이 끝나 저장이 안 되면 새로 만들어 붙여 넣으세요. 다른 사람에게 보여주지 마세요.</p></div>
-        <div class="fld"><label for="cTmdb">TMDB API 키 (선택)</label><input id="cTmdb" class="in" type="password" placeholder="비워두면 기본 키 사용" autocomplete="off">
-          <p class="hint" style="margin-top:4px">영화 검색과 자동 채우기에 쓰는 키입니다. 보통은 비워두면 됩니다.</p></div>
+        <span class="lbl">편집 비밀번호</span>
+        <p id="pwStatus" class="hint"></p>
+        <p class="hint">처음 한 번만 GitHub 토큰과 새 비밀번호를 넣고 <b style="color:var(--text-2)">비밀번호 설정</b>을 누르세요. 토큰은 비밀번호로 암호화되어 저장소에 보관되고, 그다음부터는 어느 기기에서든 개발자버튼에서 비밀번호만 입력하면 됩니다. 토큰이 만료되면 새 토큰으로 이 과정을 한 번 더 하면 돼요.</p>
+        <div class="fld"><label for="cToken">GitHub 토큰 (처음 설정·토큰 교체 때만)</label><input id="cToken" class="in" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+        <div class="g2">
+          <div class="fld"><label for="cPw1">새 비밀번호</label><input id="cPw1" class="in" type="password" placeholder="8자 이상" autocomplete="new-password"></div>
+          <div class="fld"><label for="cPw2">비밀번호 확인</label><input id="cPw2" class="in" type="password" placeholder="한 번 더" autocomplete="new-password"></div>
+        </div>
+        <p class="hint">암호화된 열쇠는 공개 저장소에 있어서 누구나 내려받을 수 있어요. 짐작하기 어려운 8자 이상(단어+숫자 조합)으로 정해 주세요.</p>
         <div class="row" style="margin-top:4px">
           <button class="btn sm" type="button" onclick="testConn()">연결 확인</button>
-          <button class="btn gold sm" type="button" onclick="saveCfg()" style="flex:1">설정 저장</button>
+          <button class="btn gold sm" type="button" onclick="setupPassword()" style="flex:1">비밀번호 설정</button>
         </div>
-        <p class="hint"><b style="color:var(--text-2)">연결 확인</b>은 저장소와 토큰이 맞는지 시험합니다. <b style="color:var(--text-2)">설정 저장</b>은 이 브라우저에 기억해 둡니다. 토큰은 사이트 코드에 들어가지 않아서, 휴대폰 등 다른 기기에서 편집하려면 그 기기에서도 한 번 입력해야 합니다.</p>
+        <details style="margin-top:6px">
+          <summary class="hint" style="cursor:pointer">고급 설정 (저장소·브랜치·TMDB 키)</summary>
+          <div class="form" style="margin-top:10px">
+            <div class="fld"><label for="cRepo">저장소</label><input id="cRepo" class="in" type="text" placeholder="Galneru/Over-the-Sill-" autocapitalize="off" autocorrect="off"></div>
+            <div class="fld"><label for="cBranch">브랜치</label><input id="cBranch" class="in" type="text" placeholder="main" autocapitalize="off"></div>
+            <div class="fld"><label for="cTmdb">TMDB API 키 (선택)</label><input id="cTmdb" class="in" type="password" placeholder="비워두면 기본 키 사용" autocomplete="off"></div>
+            <button class="btn sm" type="button" onclick="saveCfg()">고급 설정 저장</button>
+          </div>
+        </details>
       </div>
       <div class="box">
         <span class="lbl">이 기기에서의 기록</span>
@@ -587,7 +594,7 @@ const RECENT_DAYS = 30;
 const isExpired = m => m.category === 'recent' && !!m.addedAt && (Date.now() - Date.parse(m.addedAt)) > RECENT_DAYS * 864e5;
 const REGIONS = ['서울 전체','서울 마포/신촌','서울 종로/혜화','서울 강남/압구정','부산 해운대','부산 서면/중구','인천/경기','대구/경북','광주/전라','대전/충청','강원도','제주특별자치도'];
 const ART = [['#3A2A1F','#14100D'],['#2B3A3A','#0F1514'],['#3B2430','#140E11'],['#33301E','#12110A'],['#232C3D','#0E1117'],['#3A2420','#140D0C']];
-const PIN = '9754';
+/* 개발자 화면은 편집 비밀번호로 엽니다 (비밀번호는 코드에 넣지 않음) */
 const TMDB = 'https://api.themoviedb.org/3';
 const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
 const TMDB_THUMB = 'https://image.tmdb.org/t/p/w185';
@@ -623,16 +630,49 @@ function guessRepo(){
   const first = location.pathname.split('/')[1];
   return owner + '/' + (first || owner + '.github.io');
 }
+/* 비밀번호로 잠금을 푼 토큰은 이 탭이 열려 있는 동안만 기억합니다. */
+let unlockedToken = '';
+try { unlockedToken = sessionStorage.getItem('sill_unlocked') || ''; } catch(e) {}
 function getCfg(){
   let c = {};
   try { c = JSON.parse(LS.get('sill_cfg') || '{}') || {}; } catch(e) {}
-  if (!c.repo) c.repo = guessRepo();
+  if (!c.repo) c.repo = guessRepo() || 'Galneru/Over-the-Sill-';
   c.branch = c.branch || 'main';
+  c.token = unlockedToken || c.token || '';
   return c;
 }
 const tmdbKey = () => (LS.get('sill_tmdb') || '').trim() || TMDB_KEY;
 const ghHeaders = cfg => ({'Authorization':'Bearer ' + cfg.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'});
-const ghUrl = cfg => 'https://api.github.com/repos/' + cfg.repo + '/contents/movies.json';
+const ghUrl = (cfg, path) => 'https://api.github.com/repos/' + cfg.repo + '/contents/' + (path || 'movies.json');
+
+/* ---- 편집 비밀번호: 토큰을 비밀번호로 암호화해 editor-key.json에 보관 ---- */
+const KEY_FILE = 'editor-key.json';
+const KDF_ITER = 310000;
+const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pw, salt, iter){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt', 'decrypt']);
+}
+async function encryptToken(token, pw){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pw, salt, KDF_ITER);
+  const data = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(token));
+  return {v:1, kdf:'PBKDF2-SHA256', iter:KDF_ITER, salt:toB64(salt), iv:toB64(iv), data:toB64(data), updatedAt:new Date().toISOString()};
+}
+async function decryptToken(box, pw){
+  const key = await deriveKey(pw, fromB64(box.salt), box.iter || KDF_ITER);
+  const out = await crypto.subtle.decrypt({name:'AES-GCM', iv:fromB64(box.iv)}, key, fromB64(box.data));
+  return new TextDecoder().decode(out);
+}
+async function loadKeyBox(){
+  try {
+    const r = await fetch(KEY_FILE + '?t=' + Date.now(), {cache:'no-store'});
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d && d.salt && d.iv && d.data ? d : null;
+  } catch(e) { return null; }
+}
 const b64 = str => btoa(unescape(encodeURIComponent(str)));
 
 /* ---- 데이터 불러오기 ---- */
@@ -655,15 +695,15 @@ async function loadMovies(){
 }
 
 /* ---- 저장 (GitHub 저장소의 movies.json을 갱신) ---- */
-async function ghWrite(cfg, text){
+async function ghWrite(cfg, text, path, message){
   for (let i = 0; i < 2; i++) {
     let sha;
-    const g = await fetch(ghUrl(cfg) + '?ref=' + encodeURIComponent(cfg.branch), {headers:ghHeaders(cfg), cache:'no-store'});
+    const g = await fetch(ghUrl(cfg, path) + '?ref=' + encodeURIComponent(cfg.branch), {headers:ghHeaders(cfg), cache:'no-store'});
     if (g.status === 200) sha = (await g.json()).sha;
     else if (g.status !== 404) throw {status:g.status};
-    const body = {message:'문턱너머 콘솔에서 영화 목록 갱신', content:b64(text), branch:cfg.branch};
+    const body = {message:message || '문턱너머 콘솔에서 영화 목록 갱신', content:b64(text), branch:cfg.branch};
     if (sha) body.sha = sha;
-    const p = await fetch(ghUrl(cfg), {method:'PUT', headers:Object.assign({'Content-Type':'application/json'}, ghHeaders(cfg)), body:JSON.stringify(body)});
+    const p = await fetch(ghUrl(cfg, path), {method:'PUT', headers:Object.assign({'Content-Type':'application/json'}, ghHeaders(cfg)), body:JSON.stringify(body)});
     if (p.ok) return;
     if (p.status === 409 || p.status === 422) continue;
     throw {status:p.status};
@@ -672,7 +712,7 @@ async function ghWrite(cfg, text){
 }
 function ghErr(e){
   const s = e && e.status;
-  if (s === 401) return '토큰이 올바르지 않거나 만료되었습니다. 설정 탭에서 확인해주세요.';
+  if (s === 401) return '저장용 GitHub 토큰이 만료됐거나 바뀌었습니다. 설정·지표 탭에서 새 토큰으로 비밀번호를 다시 설정해 주세요.';
   if (s === 403) return '이 토큰에는 저장 권한이 없습니다. 저장소의 Contents 읽기·쓰기 권한을 확인해주세요.';
   if (s === 404) return '저장소나 브랜치를 찾지 못했습니다. 저장소 이름과 토큰의 접근 범위를 확인해주세요.';
   if (s === 409 || s === 422) return '다른 곳에서 먼저 저장되었습니다. 새로 고친 뒤 다시 시도해주세요.';
@@ -681,7 +721,7 @@ function ghErr(e){
 async function saveMovies(next, okMsg){
   if (saving) return false;
   const cfg = getCfg();
-  if (!cfg.repo || !cfg.token) { toast('설정·지표 탭에서 저장소와 토큰을 먼저 입력해주세요.'); devTab('links'); return false; }
+  if (!cfg.repo || !cfg.token) { toast('편집 비밀번호가 아직 설정되지 않았어요. 설정·지표 탭에서 처음 한 번 설정해 주세요.'); devTab('links'); return false; }
   saving = true;
   const prev = movies;
   movies = next; renderAll(); renderManage();
@@ -1161,21 +1201,73 @@ function requestGPS(){
 }
 
 /* ---- 개발자 인증·콘솔 ---- */
+let keyBox = null, unlocking = false;
 function openPin(){
   if (devUnlocked) { openConsole(); return; }
   $('pinInput').value = ''; $('pinErr').hidden = true; openModal('pinModal');
   setTimeout(() => $('pinInput').focus(), 50);
 }
-function verifyPin(){
-  if ($('pinInput').value.trim() === PIN) { devUnlocked = true; closeModal('pinModal'); openConsole(); }
-  else { $('pinErr').hidden = false; }
+function pinError(msg){ $('pinErr').textContent = msg; $('pinErr').hidden = false; }
+/* 비밀번호로 잠금 해제: 저장소의 editor-key.json을 풀어 저장용 토큰을 얻습니다. */
+async function verifyPin(){
+  if (unlocking) return;
+  const pw = $('pinInput').value;
+  if (!pw) { pinError('비밀번호를 입력해주세요.'); return; }
+  unlocking = true; pinError('확인 중…');
+  try {
+    keyBox = await loadKeyBox();
+    if (!keyBox) {
+      /* 아직 처음 설정 전: 설정 탭으로 안내하고, 입력한 비밀번호를 그대로 넣어 둡니다. */
+      devUnlocked = true; closeModal('pinModal');
+      openConsole('links');
+      $('cPw1').value = pw; $('cPw2').value = pw;
+      toast('처음 한 번만 GitHub 토큰을 붙여 넣고 “비밀번호 설정”을 눌러 주세요.');
+      return;
+    }
+    try {
+      unlockedToken = await decryptToken(keyBox, pw);
+    } catch(e) { pinError('비밀번호가 올바르지 않습니다.'); return; }
+    try { sessionStorage.setItem('sill_unlocked', unlockedToken); } catch(e) {}
+    devUnlocked = true; closeModal('pinModal'); openConsole();
+  } finally { unlocking = false; }
+}
+function renderPwStatus(){
+  const el = $('pwStatus');
+  if (!el) return;
+  el.textContent = keyBox ? '편집 비밀번호가 설정되어 있습니다. 다른 기기에서도 비밀번호만 입력하면 됩니다.'
+    : '아직 편집 비밀번호가 없습니다. 아래에서 처음 한 번 설정해 주세요.';
 }
 function openConsole(tab){
   const c = getCfg();
-  $('cRepo').value = c.repo || ''; $('cBranch').value = c.branch || 'main'; $('cToken').value = c.token || ''; $('cTmdb').value = (LS.get('sill_tmdb') || '').trim();
-  renderManage(); renderStats(); renderTagPick();
-  devTab(tab || (c.token && c.repo ? 'add' : 'links'));
+  $('cRepo').value = c.repo || ''; $('cBranch').value = c.branch || 'main'; $('cToken').value = ''; $('cTmdb').value = (LS.get('sill_tmdb') || '').trim();
+  renderManage(); renderStats(); renderTagPick(); renderPwStatus();
+  devTab(tab || (c.token ? 'add' : 'links'));
   openModal('devModal');
+}
+/* 처음 설정·토큰 교체: 토큰을 확인한 뒤 비밀번호로 암호화해 저장소에 올립니다. */
+async function setupPassword(){
+  const token = $('cToken').value.trim(), pw = $('cPw1').value, pw2 = $('cPw2').value;
+  if (!token) { toast('GitHub 토큰을 붙여 넣어 주세요.'); return; }
+  if (pw.length < 8) { toast('비밀번호는 8자 이상으로 정해 주세요.'); return; }
+  if (pw !== pw2) { toast('비밀번호 확인이 일치하지 않습니다.'); return; }
+  const cfg = Object.assign(getCfg(), {token});
+  toast('토큰 확인 중…', true);
+  try {
+    const r = await fetch('https://api.github.com/repos/' + cfg.repo, {headers:ghHeaders(cfg), cache:'no-store'});
+    if (!r.ok) throw {status:r.status};
+    const d = await r.json();
+    if (d.permissions && d.permissions.push === false) { toast('이 토큰에는 저장 권한이 없습니다. 토큰의 Contents를 Read and write로 만들어 주세요.'); return; }
+    toast('비밀번호를 설정하는 중…', true);
+    const box = await encryptToken(token, pw);
+    await ghWrite(cfg, JSON.stringify(box, null, 2), KEY_FILE, '편집 비밀번호 열쇠 갱신');
+    keyBox = box; unlockedToken = token;
+    try { sessionStorage.setItem('sill_unlocked', token); } catch(e) {}
+    /* 예전 방식으로 이 브라우저에 저장된 토큰은 지웁니다. */
+    try { const c = JSON.parse(LS.get('sill_cfg') || '{}'); delete c.token; LS.set('sill_cfg', JSON.stringify(c)); } catch(e) {}
+    $('cToken').value = ''; $('cPw1').value = ''; $('cPw2').value = '';
+    renderPwStatus();
+    toast('설정했습니다. 1~2분 뒤부터 어느 기기에서든 비밀번호만으로 편집할 수 있어요.');
+  } catch(e) { toast(ghErr(e)); }
 }
 function devTab(t){
   [['add','tabAdd','paneAdd'],['manage','tabManage','paneManage'],['links','tabLinks','paneLinks']].forEach(x => {
@@ -1186,15 +1278,15 @@ function devTab(t){
   if (t === 'links') renderStats();
 }
 function saveCfg(){
-  const cfg = {repo:$('cRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, ''), branch:$('cBranch').value.trim() || 'main', token:$('cToken').value.trim()};
+  const cfg = {repo:$('cRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, ''), branch:$('cBranch').value.trim() || 'main'};
   LS.set('sill_cfg', JSON.stringify(cfg));
   LS.set('sill_tmdb', $('cTmdb').value.trim());
-  toast('설정을 저장했습니다.');
+  toast('고급 설정을 저장했습니다.');
 }
 async function testConn(){
-  saveCfg();
-  const cfg = getCfg();
-  if (!cfg.repo || !cfg.token) { toast('저장소와 토큰을 입력해주세요.'); return; }
+  const typed = $('cToken').value.trim();
+  const cfg = Object.assign(getCfg(), typed ? {token:typed} : {});
+  if (!cfg.repo || !cfg.token) { toast('비밀번호로 잠금을 풀었거나, 토큰을 붙여 넣은 뒤에 확인할 수 있어요.'); return; }
   toast('연결 확인 중…', true);
   try {
     const r = await fetch('https://api.github.com/repos/' + cfg.repo, {headers:ghHeaders(cfg), cache:'no-store'});
