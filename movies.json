@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-02T11:51:08.763Z",
+  "updatedAt": "2026-12-02T11:52:34.817Z",
   "movies": [
+    {
+      "id": "m-mx62gj5k",
+      "title": "유 캔 씨 에브리씽",
+      "category": "recent",
+      "year": "2026",
+      "director": "네이선 필더, Lance Oppenheim",
+      "runtime": "175분",
+      "poster": "https://image.tmdb.org/t/p/w500/9Qd6XmchupY6LCnxACo539JOTip.jpg",
+      "still": "https://image.tmdb.org/t/p/w780/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+      "rerelease": false,
+      "trailer": "https://www.youtube.com/watch?v=alTrlNZKusA",
+      "quote": "",
+      "hashtags": [
+        "서늘한긴장",
+        "섬세한시선"
+      ],
+      "synopsis": "실리콘밸리의 혁신적인 기업가에서 전 세계를 속인 희대의 사기꾼으로 전락한 엘리자베스 홈즈가 교도소 입소를 34일 앞두고 다큐멘터리 제작진을 집으로 초대하면서 시작된 3년간의 기록을 담은 다큐멘터리",
+      "goodsName": "",
+      "goodsTheater": "",
+      "goodsStatus": "",
+      "tmdbId": 1765072,
+      "releaseDate": "2026-12-09",
+      "addedAt": "2026-12-02T11:52:34.808Z"
+    },
     {
       "id": "m-mx62eor7",
       "title": "인사이드 르윈",
