@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:49:15.184Z",
+  "updatedAt": "2026-12-02T11:49:18.408Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -46,24 +46,6 @@
       "goodsTheater": "",
       "goodsStatus": "",
       "tmdbId": 915935
-    },
-    {
-      "id": "r7",
-      "title": "드라이브 마이 카",
-      "category": "recent",
-      "year": "2021",
-      "director": "하마구치 류스케",
-      "runtime": "179분",
-      "poster": "",
-      "quote": "상처를 품고 달리는 빨간 사브 안에서 나누는 조용한 치유.",
-      "hashtags": [
-        "잔잔한여운",
-        "담백한위로"
-      ],
-      "synopsis": "아내의 갑작스러운 죽음 이후 상실감에 빠진 연극 연출가 가후쿠. 운전기사 미사키와의 드라이브를 통해 아픔을 직면한다.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": ""
     },
     {
       "id": "r8",
