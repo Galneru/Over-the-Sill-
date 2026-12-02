@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T16:48:37.809Z",
+  "updatedAt": "2026-12-02T11:48:37.518Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -46,24 +46,6 @@
       "goodsTheater": "",
       "goodsStatus": "",
       "tmdbId": 915935
-    },
-    {
-      "id": "r1",
-      "title": "존 오브 인터레스트",
-      "category": "recent",
-      "year": "2024",
-      "director": "조나단 글레이저",
-      "runtime": "105분",
-      "poster": "",
-      "quote": "평온한 담장 너머의 참혹함을 포착한 서늘하고도 정교한 연출.",
-      "hashtags": [
-        "깊은울림",
-        "섬세한시선"
-      ],
-      "synopsis": "아우슈비츠 수용소 지휘관 루돌프 회스와 그의 아내 헤트비히, 아이들은 수용소 담장 바로 옆 꽃이 만발한 정원이 딸린 집에서 평화로운 나날을 보낸다.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": ""
     },
     {
       "id": "r2",
