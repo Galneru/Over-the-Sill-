@@ -175,7 +175,13 @@ img{max-width:100%}
 .d-hero-t{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .d-hero-t .badge{margin:0;background:var(--gold);color:var(--espresso);border-color:var(--gold);font-weight:700}
 .d-hero-t h2{margin:0;font:700 21px/1.3 var(--serif);overflow-wrap:anywhere;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.d-hero-t .d-meta{margin:0;color:var(--text-2)}
+.d-hero-t .d-meta{margin:0;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.big .meta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+/* 영화 관리: 끌어서 순서 바꾸기 */
+.ib.grip{cursor:grab;touch-action:none;color:var(--text-3)}
+.ib.grip:active{cursor:grabbing}
+.mrow{transition:transform .15s ease}
+.mrow.dragging{transition:none;position:relative;z-index:2;border-color:var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.5);background:var(--elevated)}
 .d-head{text-align:center;padding-top:6px}
 .d-poster{width:128px;height:192px;margin:0 auto 12px;border-radius:12px;overflow:hidden;background:var(--elevated);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .d-poster img{width:100%;height:100%;object-fit:cover;display:block}
@@ -317,6 +323,7 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.55}
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
@@ -458,6 +465,8 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.55}
           <div class="fld"><label for="fDirector">감독</label><input id="fDirector" class="in" type="text" placeholder="감독명"></div>
           <div class="fld"><label for="fRuntime">러닝타임</label><input id="fRuntime" class="in" type="text" placeholder="105분"></div>
         </div>
+        <div class="fld"><label for="fCast">출연 (주연 2명, 쉼표로 구분)</label><input id="fCast" class="in" type="text" placeholder="배우1, 배우2">
+          <p class="hint" style="margin-top:4px">비워두면 TMDB 주연 배우 2명이 자동으로 표시됩니다.</p></div>
         <div class="fld">
           <label for="fDate">국내 개봉일 (최근 개봉작은 날짜로 표시)</label>
           <input id="fDate" class="in" type="date" onchange="if(this.value) $('fYear').value = this.value.slice(0, 4)">
@@ -517,7 +526,7 @@ textarea.in{resize:vertical;min-height:84px;line-height:1.55}
           <button class="mini" type="button" onclick="fillMissing()"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>포스터·감독 자동 채우기</button>
           <button id="resetBtn" class="mini plain" type="button" onclick="resetDefaults()"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span id="resetText">초기 데이터 복원</span></button>
         </div></div>
-      <p class="hint" style="margin:-2px 0 12px"><b style="color:var(--text-2)">포스터·감독 자동 채우기</b>는 포스터, 스틸컷, 감독, 러닝타임, 한줄평이 비어 있는 영화를 TMDB에서 찾아 채우고 바로 저장합니다. 이미 입력한 내용은 바꾸지 않습니다. <b style="color:var(--text-2)">초기 데이터 복원</b>은 목록을 처음 14편으로 되돌립니다.</p>
+      <p class="hint" style="margin:-2px 0 12px"><b style="color:var(--text-2)">포스터·감독 자동 채우기</b>는 포스터, 스틸컷, 감독, 출연, 러닝타임, 한줄평이 비어 있는 영화를 TMDB에서 찾아 채우고 바로 저장합니다. 이미 입력한 내용은 바꾸지 않습니다. <b style="color:var(--text-2)">초기 데이터 복원</b>은 목록을 처음 14편으로 되돌립니다.</p>
       <div id="mList" class="mlist"></div>
     </div>
 
@@ -876,7 +885,7 @@ async function openTmdbDetail(id){
     const title = d.title || d.original_title || '';
     const year = (d.release_date || '').slice(0, 4);
     const director = directorsOf(d);
-    const meta = [year, d.runtime ? d.runtime + '분' : '', director ? '감독: ' + director : ''].filter(Boolean).join('  |  ');
+    const meta = [year, d.runtime ? d.runtime + '분' : '', director ? '감독: ' + director : '', topCast(d) ? '출연: ' + topCast(d) : ''].filter(Boolean).join('  |  ');
     const genres = (d.genres || []).map(g => g.name).filter(Boolean);
     const tags = genres.length ? '<div class="d-tags">' + genres.map(g => '<span>' + esc(g) + '</span>').join('') + '</div>' : '';
     const syn = '<div class="d-sec"><h4>시놉시스</h4><p>' + (d.overview ? esc(d.overview) : '등록된 한국어 줄거리가 없습니다.') + '</p></div>';
@@ -905,6 +914,7 @@ async function addExtToForm(id){
     $('fYear').value = (d.release_date || '').slice(0, 4);
     $('fDate').value = (await krReleaseDate(d.id)) || (isDate(d.release_date) ? d.release_date : '');
     $('fDirector').value = directorsOf(d);
+    $('fCast').value = topCast(d);
     $('fRuntime').value = d.runtime ? d.runtime + '분' : '';
     $('fPoster').value = d.poster_path ? TMDB_IMG + d.poster_path : ''; previewPoster();
     $('fStill').value = d.backdrop_path ? 'https://image.tmdb.org/t/p/w780' + d.backdrop_path : ''; previewStill();
@@ -948,6 +958,7 @@ async function pickTmdb(idx){
     if (d.release_date) $('fYear').value = d.release_date.slice(0, 4);
     $('fDate').value = (await krReleaseDate(d.id)) || (isDate(d.release_date) ? d.release_date : '');
     $('fDirector').value = directorsOf(d);
+    $('fCast').value = topCast(d);
     if (d.runtime) $('fRuntime').value = d.runtime + '분';
     $('fPoster').value = d.poster_path ? TMDB_IMG + d.poster_path : ''; previewPoster();
     $('fStill').value = d.backdrop_path ? 'https://image.tmdb.org/t/p/w780' + d.backdrop_path : ''; previewStill();
@@ -965,7 +976,7 @@ async function fillMissing(){
   let changed = 0;
   toast('TMDB에서 빈 정보를 찾는 중…', true);
   for (const m of next) {
-    if (m.poster && m.still && m.director && m.runtime && m.tmdbId && (m.quote || '').trim()) continue;
+    if (m.poster && m.still && m.director && m.cast && m.runtime && m.tmdbId && (m.quote || '').trim()) continue;
     try {
       const s = await tmdb('/search/movie', {query:m.title});
       const y = parseInt(m.year, 10) || 0;
@@ -977,6 +988,7 @@ async function fillMissing(){
       if (!m.poster && d.poster_path) { m.poster = TMDB_IMG + d.poster_path; did = true; }
       if (!m.still && d.backdrop_path) { m.still = 'https://image.tmdb.org/t/p/w780' + d.backdrop_path; did = true; }
       if (!m.director && directorsOf(d)) { m.director = directorsOf(d); did = true; }
+      if (!m.cast && topCast(d)) { m.cast = topCast(d); did = true; }
       if (!m.runtime && d.runtime) { m.runtime = d.runtime + '분'; did = true; }
       if (!(m.quote || '').trim() && (d.tagline || '').trim()) { m.quote = d.tagline.trim(); did = true; }
       if (did) changed++;
@@ -1078,18 +1090,28 @@ function posterHtml(m, lg){
 }
 /* ---- 큰 장면 이미지 (TMDB backdrop) ---- */
 const TMDB_BD = 'https://image.tmdb.org/t/p/w780';
-const backdrops = {}, bdPending = {};
+const backdrops = {}, bdPending = {}, autoCast = {};
+/* TMDB 출연진에서 주연 2명 */
+function topCast(d){
+  const cast = ((d && d.credits && d.credits.cast) || []).slice().sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  return cast.slice(0, 2).map(c => c.name).filter(Boolean).join(', ');
+}
+const castOf = m => (m.cast || '').trim() || autoCast[m.id] || '';
 let bdTimer = null;
 function ensureBackdrops(list){
   list.forEach(m => {
-    if (validLink(m.still) || m.id in backdrops || bdPending[m.id]) return;
+    /* 장면 이미지와 주연 배우가 이미 있으면 건너뜀 */
+    const needBd = !validLink(m.still) && !(m.id in backdrops);
+    const needCast = !(m.cast || '').trim() && !(m.id in autoCast);
+    if ((!needBd && !needCast) || bdPending[m.id]) return;
     bdPending[m.id] = true;
     (async () => {
       try {
         const id = await findTmdbId(m);
-        const d = id ? await tmdb('/movie/' + id, {}) : null;
+        const d = id ? await tmdb('/movie/' + id, {append_to_response:'credits'}) : null;
         backdrops[m.id] = d && d.backdrop_path && /^\/[\w.-]+$/.test(d.backdrop_path) ? TMDB_BD + d.backdrop_path : '';
-      } catch(e) { backdrops[m.id] = ''; }
+        autoCast[m.id] = d ? topCast(d) : '';
+      } catch(e) { backdrops[m.id] = backdrops[m.id] || ''; autoCast[m.id] = autoCast[m.id] || ''; }
       delete bdPending[m.id];
       clearTimeout(bdTimer);
       bdTimer = setTimeout(renderFeed, 150);
@@ -1103,7 +1125,7 @@ function heroImgHtml(m, lg){
   return posterHtml(m, lg);
 }
 function cardHtml(m){
-  const meta = [yearLabel(m), m.runtime, m.director ? '감독 ' + m.director : ''].filter(Boolean).join(' · ');
+  const meta = [yearLabel(m), m.runtime, m.director ? '감독 ' + m.director : '', castOf(m) ? '출연 ' + castOf(m) : ''].filter(Boolean).join(' · ');
   const tagsArr = m.hashtags || [];
   const badge = tagsArr.length ? '<span class="hero-tag">#' + esc(tagsArr[0]) + '</span>' : '';
   /* 한줄평이 없으면 줄거리를 미리보기로 보여줍니다. */
@@ -1155,7 +1177,7 @@ function resetFilters(){
 function openDetail(id){
   const m = movies.find(x => x.id === id);
   if (!m) return;
-  const meta = [yearLabel(m), m.runtime, m.director ? '감독: ' + m.director : ''].filter(Boolean).join('  |  ');
+  const meta = [yearLabel(m), m.runtime, m.director ? '감독: ' + m.director : '', castOf(m) ? '출연: ' + castOf(m) : ''].filter(Boolean).join('  |  ');
   const q = (m.quote || '').trim() ? '<blockquote class="d-quote">“' + esc(m.quote) + '”</blockquote>' : '';
   const tags = (m.hashtags || []).length ? '<div class="d-tags">' + m.hashtags.map(t => '<span>#' + esc(t) + '</span>').join('') + '</div>' : '';
   const syn = (m.synopsis || '').trim() ? '<div class="d-sec"><h4>시놉시스</h4><p>' + esc(m.synopsis) + '</p></div>' : '';
@@ -1311,7 +1333,8 @@ function renderManage(){
   $('mSegRecent').textContent = '최근 ' + movies.filter(m => m.category === 'recent').length;
   $('mSegPast').textContent = '명작 ' + movies.filter(m => m.category === 'past').length;
   $('mList').innerHTML = shown.length ? shown.map(m =>
-    '<div class="mrow"><div class="t"><b>' + esc(m.title) + '</b><small>' + (m.category === 'recent' ? '최근' : '명작') + ' · ' + esc(yearLabel(m) || '연도 미상') + (m.poster ? '' : ' · 포스터 없음') + (isExpired(m) ? ' · 최근 목록에서 내려감 (검색으로 노출)' : '') + '</small></div>' +
+    '<div class="mrow" data-id="' + esc(m.id) + '"><div class="t"><b>' + esc(m.title) + '</b><small>' + (m.category === 'recent' ? '최근' : '명작') + ' · ' + esc(yearLabel(m) || '연도 미상') + (m.poster ? '' : ' · 포스터 없음') + (isExpired(m) ? ' · 최근 목록에서 내려감 (검색으로 노출)' : '') + '</small></div>' +
+    '<button class="ib grip" type="button" data-act="grip" data-id="' + esc(m.id) + '" aria-label="순서 바꾸기: 끌어서 옮기거나 위·아래 화살표 키" title="끌어서 순서 바꾸기">' + ic('grip') + '</button>' +
     '<button class="ib" type="button" data-act="edit" data-id="' + esc(m.id) + '" aria-label="수정">' + ic('pencil') + '</button>' +
     '<button class="ib" type="button" data-act="link" data-id="' + esc(m.id) + '" aria-label="영화 링크 복사">' + ic('copy') + '</button>' +
     (armedId === m.id
@@ -1332,6 +1355,56 @@ function resetDefaults(){
   saveMovies(clone(DEFAULT_MOVIES), '초기 데이터로 복원했습니다.');
 }
 
+/* ---- 영화 관리: 끌어서 순서 바꾸기 ---- */
+let drag = null;
+function moveInCategory(id, toIdx){
+  const ids = movies.filter(m => m.category === manageCat).map(m => m.id);
+  const from = ids.indexOf(id);
+  if (from < 0 || toIdx === from) return;
+  ids.splice(toIdx, 0, ids.splice(from, 1)[0]);
+  /* 같은 분류 영화들이 있던 자리에 새 순서대로 넣습니다 (다른 분류 위치는 그대로) */
+  const byId = {}; movies.forEach(m => { byId[m.id] = m; });
+  let k = 0;
+  const next = movies.map(m => m.category === manageCat ? byId[ids[k++]] : m);
+  saveMovies(next, '순서를 바꿨습니다.');
+}
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest && e.target.closest('.ib.grip');
+  if (!g || saving) return;
+  e.preventDefault();
+  const list = $('mList'), row = g.closest('.mrow'), rows = [...list.querySelectorAll('.mrow')];
+  drag = {row, rows, list, idx:rows.indexOf(row), target:rows.indexOf(row), startY:e.clientY, startScroll:list.scrollTop, h:row.getBoundingClientRect().height + 8, id:row.dataset.id, lastY:e.clientY};
+  try { g.setPointerCapture(e.pointerId); } catch(err) {}
+  row.classList.add('dragging');
+});
+function dragUpdate(){
+  const d = drag;
+  const dy = d.lastY - d.startY + (d.list.scrollTop - d.startScroll);
+  d.row.style.transform = 'translateY(' + dy + 'px)';
+  d.target = Math.max(0, Math.min(d.rows.length - 1, d.idx + Math.round(dy / d.h)));
+  d.rows.forEach((r, i) => {
+    if (r === d.row) return;
+    const shift = (d.idx < i && i <= d.target) ? -d.h : (d.target <= i && i < d.idx) ? d.h : 0;
+    r.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+  });
+}
+document.addEventListener('pointermove', e => {
+  if (!drag) return;
+  drag.lastY = e.clientY;
+  const lr = drag.list.getBoundingClientRect();
+  if (e.clientY < lr.top + 28) drag.list.scrollTop -= 10;
+  else if (e.clientY > lr.bottom - 28) drag.list.scrollTop += 10;
+  dragUpdate();
+});
+function dragEnd(){
+  if (!drag) return;
+  const d = drag; drag = null;
+  d.rows.forEach(r => { r.style.transform = ''; r.classList.remove('dragging'); });
+  if (d.target !== d.idx) moveInCategory(d.id, d.target);
+}
+document.addEventListener('pointerup', dragEnd);
+document.addEventListener('pointercancel', dragEnd);
+
 /* ---- 폼 ---- */
 function previewPoster(){
   const u = $('fPoster').value.trim();
@@ -1345,6 +1418,7 @@ function fillForm(m){
   $('fCategory').value = m.category; $('fTitle').value = m.title; $('fYear').value = m.year || ''; $('fDirector').value = m.director || '';
   $('fRuntime').value = m.runtime || ''; $('fQuote').value = m.quote || ''; $('fTags').value = (m.hashtags || []).join(','); renderTagPick();
   $('fRerelease').checked = !!m.rerelease;
+  $('fCast').value = m.cast || '';
   $('fDate').value = isDate(m.releaseDate) ? m.releaseDate : '';
   $('fStill').value = m.still || ''; previewStill();
   $('fSynopsis').value = m.synopsis || ''; $('fGoodsName').value = m.goodsName || ''; $('fGoodsTheater').value = m.goodsTheater || ''; $('fGoodsStatus').value = m.goodsStatus || '';
@@ -1371,7 +1445,7 @@ async function submitMovie(ev){
   const tags = []; v('fTags').split(/[,，]/).forEach(t => { t = t.replace(/^#/, '').replace(/\s+/g, ''); if (t && tags.indexOf(t) < 0) tags.push(t); });
   const item = {
     id: editingId || ('m-' + Date.now().toString(36)),
-    title: title, category: v('fCategory'), year: v('fYear'), director: v('fDirector'), runtime: v('fRuntime'),
+    title: title, category: v('fCategory'), year: v('fYear'), director: v('fDirector'), cast: v('fCast'), runtime: v('fRuntime'),
     poster: v('fPoster'), still: validLink(v('fStill')), rerelease: $('fRerelease').checked,
     trailer: validLink(v('fTrailer')), quote: v('fQuote'), hashtags: tags, synopsis: v('fSynopsis'),
     goodsName: v('fGoodsName'), goodsTheater: v('fGoodsTheater'), goodsStatus: v('fGoodsStatus')
@@ -1448,6 +1522,12 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'pinInput') verifyPin();
   if (e.key === 'Enter' && e.target.id === 'tmdbQ') { e.preventDefault(); searchTmdb(); }
   if (e.key === 'Enter' && e.target.id === 'fNewTag') { e.preventDefault(); addNewTag(); }
+  if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.target.classList && e.target.classList.contains('grip')) {
+    e.preventDefault();
+    const ids = movies.filter(m => m.category === manageCat).map(m => m.id);
+    const i = ids.indexOf(e.target.dataset.id), j = i + (e.key === 'ArrowUp' ? -1 : 1);
+    if (i > -1 && j >= 0 && j < ids.length) moveInCategory(e.target.dataset.id, j);
+  }
 });
 $('searchInput').addEventListener('input', e => {
   query = e.target.value.trim().toLowerCase();
