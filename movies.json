@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-02T11:53:47.828Z",
+  "updatedAt": "2026-12-02T11:54:57.640Z",
   "movies": [
+    {
+      "id": "m-mx62jlcw",
+      "title": "완벽한 초대",
+      "category": "recent",
+      "year": "2026",
+      "director": "올리비아 와일드",
+      "runtime": "108분",
+      "poster": "https://image.tmdb.org/t/p/w500/ijAmyoALwXsz4Rbd5YIK5hM6ROn.jpg",
+      "still": "https://image.tmdb.org/t/p/w780/lEwqBGNR65KZv6Ej5ufcmhZu2y2.jpg",
+      "rerelease": false,
+      "trailer": "https://www.youtube.com/watch?v=cTdlPCImTck",
+      "quote": "오늘 밤, 우리 솔직해져 보는 건 어때요?",
+      "hashtags": [
+        "섬세한시선",
+        "잔잔한여운"
+      ],
+      "synopsis": "대화 없는 결혼 생활에 무뎌진 부부 ‘앤젤라’와 ‘조’. 어느 날 윗집 커플 ‘피냐’와 ‘호크’가 흘려보낸 수상한 소음이 이들 사이에 흐르던 침묵을 깨운다. 궁금증을 참을 수 없는 ‘앤젤라’와 불만을 숨길 수 없는 ‘조’는 이런저런 핑계로 윗집 커플을 저녁 식사에 초대한다. 그러나 평범함을 거부한 대화가 오가면서 인생 최대의 아찔한 순간이 펼쳐지는데… 끝나기 직전의 우리, 선 넘어버린 그들. “마지막으로 […]한 게 언제예요?”",
+      "goodsName": "",
+      "goodsTheater": "",
+      "goodsStatus": "",
+      "tmdbId": 950028,
+      "releaseDate": "2026-12-02",
+      "addedAt": "2026-12-02T11:54:57.632Z"
+    },
     {
       "id": "m-mx62i3ho",
       "title": "노인을 위한 나라는 없다",
