@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T02:53:03.937Z",
+  "updatedAt": "2026-12-08T02:53:08.268Z",
   "movies": [
     {
       "id": "m-mx4xlei6",
@@ -26,6 +26,30 @@
       "addedAt": "2026-12-01T16:48:37.806Z"
     },
     {
+      "id": "m-mx62i3ho",
+      "title": "노인을 위한 나라는 없다",
+      "category": "recent",
+      "year": "2026",
+      "director": "조엘 코엔, 에단 코엔",
+      "runtime": "122분",
+      "poster": "https://image.tmdb.org/t/p/w500/2SU078qZf8ZTNfl6XlqgYiQohhG.jpg",
+      "still": "https://image.tmdb.org/t/p/w780/fCCvn3xsG29TGKJPvZgTRppsDgk.jpg",
+      "rerelease": true,
+      "trailer": "https://www.youtube.com/watch?v=CuMjTzpNVuA",
+      "quote": "당신에게 찾아온 단 한번의 기회",
+      "hashtags": [
+        "검증된명작",
+        "서늘한긴장"
+      ],
+      "synopsis": "사막 한 가운데서 사냥을 즐기던 모스는 총격전이 벌어진 듯 출혈이 낭자한 사건 현장을 발견한다. 모스는 물 한 모금을 갈구하는 단 한명의 생존자를 외면한 채 떠나다가 우연히 200만 달러가 들어있는 가방을 발견한다. 횡재를 했지만 물을 달라는 요구를 거절한 게 내심 꺼림칙했던 모스는 새벽녘에 현장을 다시 방문하게 되고, 때마침 마주친 경찰에게 쫓기는 신세가 되고 만다. 여기에 200만 달러가 든 가방을 찾는 살인마 안톤 시거와 보안관 벨이 끼어들면서 이야기는 혼돈과 폭력의 결말로 치달아 간다.",
+      "goodsName": "",
+      "goodsTheater": "",
+      "goodsStatus": "",
+      "tmdbId": 6977,
+      "releaseDate": "2026-12-09",
+      "addedAt": "2026-12-02T11:53:47.820Z"
+    },
+    {
       "id": "m-mxe3to9y",
       "title": "클리프 부스의 더 뻔뻔한 모험",
       "category": "recent",
@@ -49,30 +73,6 @@
       "tmdbId": 1457866,
       "releaseDate": "2026-11-25",
       "addedAt": "2026-12-08T02:52:56.998Z"
-    },
-    {
-      "id": "m-mx62i3ho",
-      "title": "노인을 위한 나라는 없다",
-      "category": "recent",
-      "year": "2026",
-      "director": "조엘 코엔, 에단 코엔",
-      "runtime": "122분",
-      "poster": "https://image.tmdb.org/t/p/w500/2SU078qZf8ZTNfl6XlqgYiQohhG.jpg",
-      "still": "https://image.tmdb.org/t/p/w780/fCCvn3xsG29TGKJPvZgTRppsDgk.jpg",
-      "rerelease": true,
-      "trailer": "https://www.youtube.com/watch?v=CuMjTzpNVuA",
-      "quote": "당신에게 찾아온 단 한번의 기회",
-      "hashtags": [
-        "검증된명작",
-        "서늘한긴장"
-      ],
-      "synopsis": "사막 한 가운데서 사냥을 즐기던 모스는 총격전이 벌어진 듯 출혈이 낭자한 사건 현장을 발견한다. 모스는 물 한 모금을 갈구하는 단 한명의 생존자를 외면한 채 떠나다가 우연히 200만 달러가 들어있는 가방을 발견한다. 횡재를 했지만 물을 달라는 요구를 거절한 게 내심 꺼림칙했던 모스는 새벽녘에 현장을 다시 방문하게 되고, 때마침 마주친 경찰에게 쫓기는 신세가 되고 만다. 여기에 200만 달러가 든 가방을 찾는 살인마 안톤 시거와 보안관 벨이 끼어들면서 이야기는 혼돈과 폭력의 결말로 치달아 간다.",
-      "goodsName": "",
-      "goodsTheater": "",
-      "goodsStatus": "",
-      "tmdbId": 6977,
-      "releaseDate": "2026-12-09",
-      "addedAt": "2026-12-02T11:53:47.820Z"
     },
     {
       "id": "m-mx62jlcw",
